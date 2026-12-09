@@ -1,33 +1,170 @@
-<html>
-	<head>
-		<title>Hamza</title>
-		<style>
-			a:visited {
-				color: #0000ff
-			}
-		</style>
-	</head>
-	<body>
-		<h1>Muhammad Hamza</h1>
-		<p>I like programming, sports, baking, Minecraft, history and learning things I don't know much about.</p>
-		<h2>Misc</h2>
-		<ul>
-			<li><a href="wip.html">What is budgie?</a></li>
-		</ul>
+<!DOCTYPE html>
+<html lang="en" data-theme="black">
 
-		<h2>Work</h2>
-		<ul>
-			<li>Software Engineer Intern, <a href="https://stackadapt.com">StackAdapt</a></li>
-			<li>Software Engineer Intern, <a href="https://shopify.com">Shopify</a></li>
-			<li>Software Developer Intern, <a href="https://vidyard.com">Vidyard</a></li>
-			<li>Software Developer Intern, <a href="https://nokia.com">Nokia</a></li>
-			<li>Business Analyst Intern, <a href="https://twimbit.com">Twimbit</a></li>
-		</ul>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Muhammad Hamza</title>
+	<meta name="description" content="Computer Science @ University of Waterloo">
 
-		<h2>School</h2>
-		<ul>
-			<li><a href="wip.html">Bachelor of Computer Science, University of Waterloo</a></li>
-			<li>Advanced Levels, Manarat Al-Riyadh International School</li>
-		</ul>
-	</body>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap"
+		rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet">
+
+	<link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet">
+
+	<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css" rel="stylesheet">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+	<style>
+		body {
+			font-family: "Outfit", system-ui, sans-serif;
+		}
+
+		.nastaliq {
+			font-family: "Noto Nastaliq Urdu", serif;
+		}
+
+		.muted {
+			opacity: 0.6;
+		}
+
+		/* the thin underline used on links */
+		.ul {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.3em;
+			text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+		}
+
+		.ul:hover {
+			text-decoration-color: currentColor;
+		}
+
+		/* fallback project preview when you don't give an image */
+		.tile {
+			background: linear-gradient(135deg, var(--color-base-300), var(--color-base-200));
+		}
+	</style>
+
+	<script>
+		const site = {
+			name: {
+				english: "Muhammad Hamza",
+				urdu: "محمد حمزہ"
+			},
+			tagline: { text: "Computer Science @ the University of Waterloo.", url: "https://uwaterloo.ca" },
+
+			blurb: "I like coding, baking, sports and Minecraft.",
+
+			socials: [
+				{ icon: "brand-github", label: "GitHub", href: "https://github.com/Muh-Hamza-99" },
+				{ icon: "brand-linkedin", label: "LinkedIn", href: "https://linkedin.com/in/hamzaasad" },
+				{ icon: "mail", label: "Email", href: "mailto:muhammad.hamzaasad@gmail.com" },
+			],
+
+			experience: [
+				{ company: "Shopify", url: "https://www.shopify.com", logo: "images/logos/shopify.jpeg", role: "Software Engineer Intern" },
+				{ company: "StackAdapt", url: "https://www.stackadapt.com", logo: "images/logos/stackadapt.jpeg", role: "Software Engineer Intern" },
+				{ company: "Vidyard", url: "https://www.vidyard.com", logo: "images/logos/vidyard.jpeg", role: "Software Developer Intern" },
+				{ company: "Nokia", url: "https://www.nokia.com", logo: "images/logos/nokia.jpeg", role: "Software Developer Intern" },
+			],
+
+			projects: [
+				{ title: "Swagat", image: "images/projects/fina-shops.png", line: "Contracts system", tech: ["alpinejs", "go", "dynamodb", "aws", "terraform"] },
+				{ title: "Falcon", image: "images/projects/falcon.png", line: "Internship dashboard", tech: ["react", "go", "postgresql", "docker", "gcp"] },
+				{ title: "Deframe", image: "images/projects/wudroid.png", line: "Linguistic bias detection", tech: ["next", "fastapi"] },
+			],
+		};
+
+		document.addEventListener("alpine:init", () => Alpine.data("page", () => ({ site, skills: (list) => `https://skillicons.dev/icons?i=${list.join(",")}&theme=dark` })));
+	</script>
+	<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+</head>
+
+<body class="antialiased">
+
+	<main x-data="page" class="mx-auto flex min-h-dvh w-full max-w-[1500px] flex-col gap-14 px-6 py-14 text-lg leading-[1.5] sm:px-10
+               lg:grid lg:grid-cols-[1fr_1.1fr] lg:grid-rows-[1fr_auto] lg:gap-x-24 lg:gap-y-10 lg:px-[6%] lg:py-20">
+
+		<div>
+			<header>
+				<h1 class="text-4xl font-semibold tracking-tight lg:text-5xl" x-text="site.name.english"></h1>
+
+				<p class="mt-5 text-xl leading-[1.7]">
+					<a :href="site.tagline.url" x-text="site.tagline.text"></a>
+				</p>
+
+				<p class="mt-5" x-text="site.blurb"></p>
+			</header>
+
+			<div class="mt-7 flex items-center gap-6 lg:hidden">
+				<template x-for="social in site.socials">
+					<a :href="social.href" :title="social.label" :aria-label="social.label"
+						class="opacity-90 hover:opacity-60">
+						<i class="ti text-[1.9rem]" :class="'ti-' + social.icon"></i>
+					</a>
+				</template>
+			</div>
+
+			<ul class="mt-14 space-y-5 lg:mt-12 lg:space-y-4">
+				<template x-for="job in site.experience" :key="job.company">
+					<li>
+						<a :href="job.url" class="group flex items-center gap-5">
+							<span class="relative grid size-11 shrink-0 place-items-center rounded-lg font-semibold">
+								<span x-show="!job.logo || job.broken"
+									class="absolute inset-0 grid place-items-center rounded-lg bg-(--color-base-200)"
+									x-text="job.company[0]"></span>
+								<img x-show="job.logo && !job.broken" :src="job.logo" alt=""
+									class="absolute inset-0 size-full rounded-lg object-cover"
+									@error="job.broken = true">
+							</span>
+							<span class="min-w-0">
+								<span class="block font-semibold" x-text="job.company"></span>
+								<span class="muted block font-light" x-text="job.role"></span>
+							</span>
+						</a>
+					</li>
+				</template>
+			</ul>
+		</div>
+
+		<section class="grid content-start gap-x-5 gap-y-12 sm:grid-cols-2">
+			<template x-for="project in site.projects" :key="project.title">
+				<article class="group relative">
+					<div
+						class="tile grid aspect-video place-items-center overflow-hidden rounded-2xl text-center text-3xl font-semibold transition-opacity group-hover:opacity-80">
+						<img x-show="project.image && !project.broken" :src="project.image" alt=""
+							class="size-full object-cover" @error="project.broken = true">
+						<span x-show="!project.image || project.broken" class="px-6" x-text="project.title"></span>
+					</div>
+					<h3 class="mt-4 text-xl font-semibold">
+						<a x-show="project.url" :href="project.url" class="after:absolute after:inset-0"
+							x-text="project.title"></a>
+						<span x-show="!project.url" x-text="project.title"></span>
+					</h3>
+					<p class="mt-1" x-text="project.line"></p>
+					<img x-show="project.tech && project.tech.length"
+						:src="project.tech && project.tech.length ? skills(project.tech) : ''"
+						:alt="(project.tech || []).join(', ')" loading="lazy" class="mt-3 h-8 max-w-full object-left">
+				</article>
+			</template>
+		</section>
+
+		<div class="hidden items-center gap-9 pl-1 lg:flex">
+			<template x-for="social in site.socials">
+				<a :href="social.href" :title="social.label" :aria-label="social.label"
+					class="opacity-90 hover:opacity-60">
+					<i class="ti text-[1.9rem]" :class="'ti-' + social.icon"></i>
+				</a>
+			</template>
+		</div>
+
+		<p class="nastaliq muted text-2xl font-light lg:hidden" x-text="site.name.urdu"></p>
+		<p class="nastaliq muted hidden text-2xl leading-[2.2] lg:block lg:self-end lg:justify-self-end" lang="ur"
+			dir="rtl" x-text="site.name.urdu"></p>
+	</main>
+</body>
+
 </html>
