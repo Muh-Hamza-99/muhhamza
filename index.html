@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="black">
+<html lang="en" data-theme="business">
 
 <head>
 	<meta charset="utf-8">
@@ -72,9 +72,9 @@
 			],
 
 			projects: [
-				{ title: "Falcon", image: "images/projects/falcon.png", line: "Internship dashboard", tech: ["react", "go", "postgresql", "docker", "gcp"] },
-				{ title: "Verbatim", image: "images/projects/verbatim.png", line: "Role-based Access Control", tech: ["python", "mysql"] },
-				{ title: "GooseDegree", image: "images/projects/goosedegree.png", line: "Degree and Course Planning", tech: ["react", "python", "fastapi", "mongodb"] },
+				{ title: "Falcon", image: "images/projects/falcon.png", line: "Internship dashboard", tech: ["react", "go", "postgresql", "docker", "gcp"], url: "https://tryfalcon.io" },
+				{ title: "Verbatim", image: "images/projects/verbatim.png", line: "Role-based Access Control", tech: ["python", "mysql"], url: "https://tryverbatim.ai" },
+				{ title: "GooseDegree", image: "images/projects/goosedegree.png", line: "Degree and Course Planning", tech: ["react", "python", "fastapi", "mongodb"], url: "https://uw-scheduler.netlify.app" },
 				{ title: "Swagat", image: "images/projects/swagat.png", line: "Digital Contracts and Menus", tech: ["alpinejs", "go", "aws", "terraform"] },
 			],
 		};
@@ -149,7 +149,8 @@
 					<img x-show="project.tech && project.tech.length"
 						:src="project.tech && project.tech.length ? skills(project.tech) : ''"
 						:alt="(project.tech || []).join(', ')" loading="lazy" class="mt-3 h-8 max-w-full object-left">
-				</article>
+						</a>
+					</article>
 			</template>
 		</section>
 
